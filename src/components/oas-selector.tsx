@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { useAppDispatch } from "@/hooks/store";
 import { toast } from "@/hooks/use-toast";
 import { OpenAPI } from "@/state/openapi";
-import { setSchema } from "@/state/store";
+import { setSchema, setSettingsAppear } from "@/state/store";
 import { useState } from "react";
 import { fetchOpenAPI, APIClient } from "@aep_dev/aep-lib-ts";
 
@@ -34,6 +34,7 @@ export function OASSelector() {
         state.prefix || undefined
       );
       dispatch(setSchema(new OpenAPI(apiClient)));
+      dispatch(setSettingsAppear(false));
     } catch (error) {
       toast({description: `Failed to fetch OpenAPI document: ${error}`})
     }

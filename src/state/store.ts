@@ -77,16 +77,41 @@ const headersReducer = headersSlice.reducer;
 
 export const selectHeaders = (state: RootState) => state.headers.value;
 
+// Settings appearance reducers + selectors.
+interface SettingsAppearState {
+  value: boolean
+}
+
+const initialSettingsAppearState: SettingsAppearState = {
+  value: true
+}
+
+const settingsAppearSlice = createSlice({
+  name: 'settingsAppear',
+  initialState: initialSettingsAppearState,
+  reducers: {
+    setSettingsAppear: (state, action: PayloadAction<boolean>) => {
+      state.value = action.payload
+    }
+  }
+})
+
+const {setSettingsAppear} = settingsAppearSlice.actions;
+const settingsAppearReducer = settingsAppearSlice.reducer;
+
+export const selectSettingsAppear = (state: RootState) => state.settingsAppear.value;
+
 // Store
 const store = configureStore({
     reducer: {
         schema: schemaReducer,
-        headers: headersReducer
+        headers: headersReducer,
+        settingsAppear: settingsAppearReducer
     }
 })
 
 
-export {setSchema, schemaReducer, store, setHeaders}
+export {setSchema, schemaReducer, store, setHeaders, setSettingsAppear}
 
 
 // Infer the `RootState` and `AppDispatch` types from the store itself
