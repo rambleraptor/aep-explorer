@@ -38,10 +38,9 @@ export default function UpdatePage(props: UpdatePageProps) {
         navigate(-1);
     };
 
-    const handleError = (error: unknown) => {
+    const handleError = (_error: unknown) => {
         // Error handling is already done in the fetch layer (handleResponse)
         // This catch prevents unhandled promise rejections
-        console.error('Form submission failed:', error);
     };
 
     if (resourceInstance) {

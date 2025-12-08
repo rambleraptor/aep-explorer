@@ -1,6 +1,5 @@
 import { AppSidebar } from "@/app/sidebar/app-sidebar";
 import AppBreadcrumb from "@/components/breadcrumb";
-import {} from "@/components/ui/breadcrumb";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/toaster";
 import { Separator } from "@radix-ui/react-separator";

@@ -1,8 +1,20 @@
 import { toast } from "@/hooks/use-toast";
 import { ResourceSchema } from "./openapi";
 
+// Type for API response data that might contain errors
+interface ApiResponseData {
+  errors?: string[] | string;
+  error?: string;
+  message?: string;
+  code?: string;
+  results?: Array<{ id: string; path: string; [key: string]: unknown }>;
+  id?: string;
+  path?: string;
+  [key: string]: unknown;
+}
+
 // Helper function to check for API errors in response body
-function checkForApiErrors(responseData: any): void {
+function checkForApiErrors(responseData: ApiResponseData): void {
   // Check if response contains 'errors' field
   if (responseData && responseData.errors) {
     const errorMessage = Array.isArray(responseData.errors) 
@@ -24,10 +36,10 @@ function checkForApiErrors(responseData: any): void {
 }
 
 // Consolidated error handling function
-async function handleResponse(response: Response, operation: string): Promise<any> {
+async function handleResponse(response: Response, operation: string): Promise<ApiResponseData | null> {
   // Always try to parse the response body first, even if response is not ok
   const text = await response.text();
-  let responseData = null;
+  let responseData: ApiResponseData | null = null;
   
   if (text) {
     try {
@@ -100,20 +112,20 @@ class ResourceInstance {
   }
 }
 
-function getHeaders(headers: string): object {
+function getHeaders(headers: string): Record<string, string> {
   if(!headers) {
-    return new Map();
+    return {};
   }
 
-  console.log("headers " + headers)
-  const headersMap = new Map();
+  const headersObj: Record<string, string> = {};
   const headersArray = headers.split(',');
   headersArray.forEach(header => {
     const [key, value] = header.split(':');
-    headersMap.set(key.trim(), value.trim());
+    if (key && value) {
+      headersObj[key.trim()] = value.trim();
+    }
   });
-  return headersMap;
-
+  return headersObj;
 }
 
 async function List(url: string, r: ResourceSchema, headersString: string = ""): Promise<ResourceInstance[]> {

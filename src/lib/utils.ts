@@ -7,6 +7,18 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function getInputType(propertyType: string): string {
+  switch (propertyType) {
+    case 'integer':
+    case 'number':
+      return 'number';
+    case 'boolean':
+      return 'checkbox';
+    default:
+      return 'text';
+  }
+}
+
 function capitalize(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
@@ -28,6 +40,12 @@ export function createRouteObjects(resources: ResourceSchema[]): object {
 }
 
 // TODO: Consolidate createValidationSchema and createValidationSchemaFromRawSchema into a single function
+
+interface RawSchema {
+    type?: string;
+    properties?: Record<string, RawSchema>;
+    required?: string[];
+}
 
 export function createValidationSchema(properties: PropertySchema[], requiredFields: string[]): z.ZodSchema {
     // Validation happens through Zod.
@@ -83,17 +101,17 @@ export function createValidationSchema(properties: PropertySchema[], requiredFie
     return z.object(schemaObject);
 }
 
-export function createValidationSchemaFromRawSchema(schema: any, isRequired: boolean = false): z.ZodTypeAny {
+export function createValidationSchemaFromRawSchema(schema: RawSchema | undefined, _isRequired: boolean = false): z.ZodTypeAny {
     // This version works directly with raw schema objects (e.g., from CustomMethod.request)
     if (!schema) {
-        return z.any().optional();
+        return z.object({}).optional();
     }
 
     const properties = schema.properties || {};
     const required = schema.required || [];
     const schemaObject: Record<string, z.ZodTypeAny> = {};
 
-    for (const [name, propSchema] of Object.entries(properties) as [string, any][]) {
+    for (const [name, propSchema] of Object.entries(properties)) {
         const isFieldRequired = required.includes(name);
         let fieldSchema: z.ZodTypeAny;
 

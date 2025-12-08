@@ -13,7 +13,7 @@ export function ResourceTypeList(props: ResourceTypeListProps) {
             <SidebarGroupLabel>Resources</SidebarGroupLabel>
             <SidebarMenu>
                 {props.resources.map((resource: ResourceSchema) => (
-                    <ResourceMenuItem resource={resource} />
+                    <ResourceMenuItem key={resource.singular_name} resource={resource} />
                 ))}
             </SidebarMenu>
         </SidebarGroup>

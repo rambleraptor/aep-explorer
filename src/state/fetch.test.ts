@@ -58,7 +58,7 @@ describe('fetch.ts', () => {
         'http://localhost:8080/test/123',
         {
           method: 'DELETE',
-          headers: new Map([['Authorization', 'Bearer token']]),
+          headers: { 'Authorization': 'Bearer token' },
         }
       );
     });
@@ -79,7 +79,7 @@ describe('fetch.ts', () => {
         'http://localhost:8080/test/123',
         {
           method: 'PATCH',
-          headers: new Map([['Authorization', 'Bearer token']]),
+          headers: { 'Authorization': 'Bearer token' },
           body: JSON.stringify(updateData),
         }
       );
@@ -250,7 +250,7 @@ describe('fetch.ts', () => {
         'http://test.com/api',
         {
           method: 'POST',
-          headers: new Map(),
+          headers: {},
           body: JSON.stringify(createData),
         }
       );
@@ -299,7 +299,7 @@ describe('fetch.ts', () => {
         'http://test.com/api/1',
         {
           method: 'DELETE',
-          headers: new Map(),
+          headers: {},
         }
       );
     });
@@ -332,7 +332,7 @@ describe('fetch.ts', () => {
         'http://test.com/api/1',
         {
           method: 'PATCH',
-          headers: new Map(),
+          headers: {},
           body: JSON.stringify(patchData),
         }
       );
@@ -434,10 +434,10 @@ describe('fetch.ts', () => {
       expect(mockFetch).toHaveBeenCalledWith(
         'http://test.com/api',
         {
-          headers: new Map([
-            ['Authorization', 'Bearer token'],
-            ['Content-Type', 'application/json'],
-          ]),
+          headers: {
+            'Authorization': 'Bearer token',
+            'Content-Type': 'application/json',
+          },
         }
       );
     });
@@ -454,7 +454,7 @@ describe('fetch.ts', () => {
       expect(mockFetch).toHaveBeenCalledWith(
         'http://test.com/api',
         {
-          headers: new Map(),
+          headers: {},
         }
       );
     });

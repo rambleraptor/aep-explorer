@@ -91,5 +91,5 @@ export {setSchema, schemaReducer, store, setHeaders}
 
 // Infer the `RootState` and `AppDispatch` types from the store itself
 export type RootState = ReturnType<typeof store.getState>
-// Inferred type: {posts: PostsState, comments: CommentsState, users: UsersState}
+// Inferred type: {schema: SchemaState, headers: HeadersState}
 export type AppDispatch = typeof store.dispatch
