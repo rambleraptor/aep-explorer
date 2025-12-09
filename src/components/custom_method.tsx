@@ -9,15 +9,20 @@ import { Form as FormProvider, FormField } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "@/hooks/use-toast";
-import { createValidationSchemaFromRawSchema } from "@/lib/utils";
+import { createValidationSchemaFromRawSchema, getInputType } from "@/lib/utils";
 
 type CustomMethodProps = {
     resourceInstance: ResourceInstance;
     customMethod: CustomMethod;
 };
 
+interface PropertySchemaRaw {
+    type: string;
+    properties?: Record<string, PropertySchemaRaw>;
+}
+
 export function CustomMethodComponent(props: CustomMethodProps) {
-    const [response, setResponse] = useState<any>(null);
+    const [response, setResponse] = useState<Record<string, unknown> | null>(null);
     const [isLoading, setIsLoading] = useState(false);
 
     const validationSchema = useMemo(() => {
@@ -61,19 +66,7 @@ export function CustomMethodComponent(props: CustomMethodProps) {
         }
     };
 
-    const getInputType = (propertyType: string) => {
-        switch (propertyType) {
-            case 'integer':
-            case 'number':
-                return 'number';
-            case 'boolean':
-                return 'checkbox';
-            default:
-                return 'text';
-        }
-    };
-
-    const renderField = (name: string, propSchema: any, parentPath: string = ''): React.ReactNode => {
+    const renderField = (name: string, propSchema: PropertySchemaRaw, parentPath: string = ''): React.ReactNode => {
         const fieldPath = parentPath ? `${parentPath}.${name}` : name;
 
         if (propSchema.type === 'object') {
@@ -124,7 +117,7 @@ export function CustomMethodComponent(props: CustomMethodProps) {
             return null;
         }
 
-        const properties = props.customMethod.request.properties;
+        const properties = props.customMethod.request.properties as Record<string, PropertySchemaRaw>;
         return Object.entries(properties).map(([name, schema]) =>
             renderField(name, schema)
         );

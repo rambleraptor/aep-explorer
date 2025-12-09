@@ -15,7 +15,7 @@ import { ResourceInstance } from "@/state/fetch";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { JsonEditor } from 'json-edit-react';
-import { createValidationSchema } from "@/lib/utils";
+import { createValidationSchema, getInputType } from "@/lib/utils";
 
 type FormProps = {
     resource: ResourceSchema;
@@ -103,18 +103,6 @@ export function Form(props: FormProps) {
             }
         } else {
             form.handleSubmit(onSubmit)();
-        }
-    };
-
-    const getInputType = (propertyType: string) => {
-        switch (propertyType) {
-            case 'integer':
-            case 'number':
-                return 'number';
-            case 'boolean':
-                return 'checkbox';
-            default:
-                return 'text';
         }
     };
 
@@ -244,10 +232,9 @@ export default function CreateForm(props: { resource: ResourceSchema }) {
         navigate(-1);
     };
 
-    const handleError = (error: unknown) => {
+    const handleError = (_error: unknown) => {
         // Error handling is already done in the fetch layer (handleResponse)
         // This catch prevents unhandled promise rejections
-        console.error('Form submission failed:', error);
     };
 
     return (

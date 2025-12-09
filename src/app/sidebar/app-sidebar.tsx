@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/sidebar";
 import { useAppDispatch, useAppSelector } from "@/hooks/store";
 import { selectHeaders, selectRootResources, setHeaders } from "@/state/store";
-import { Label } from "../../components/ui/label";
+import { Label } from "@/components/ui/label";
 import { ResourceTypeList } from "@/components/resource_types/resource_type_list";
 
 // The AppSidebar. This fetches the list of root resources from the schema and displays them.
